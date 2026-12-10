@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Knowledge Assistant — Demo</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #fff;
+      --border: #d8dee4;
+      --text: #1a1d21;
+      --muted: #5c6370;
+      --accent: #0d6b5c;
+      --accent-bg: #e6f4f1;
+      --expected-bg: #fff8e6;
+      --expected-border: #e6c200;
+    }
+  * {
+  box-sizing: border-box;
+  }
+  body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+  }
+  .wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 24px 28px;
+  }
+  h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  }
+  .sub {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+  }
+  .sub a {
+  color: var(--accent);
+  }
+  .controls {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 14px;
+  }
+  label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+  }
+  select, textarea, button {
+  width: 100%;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  }
+  textarea {
+  min-height: 52px;
+  resize: vertical;
+  }
+  button {
+  width: auto;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  }
+  button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  }
+  .panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  }
+  .panel h2 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-weight: 600;
+  }
+  .expected {
+  background: var(--expected-bg);
+  border-color: var(--expected-border);
+  }
+  .expected-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  }
+  .result {
+  border: 2px solid var(--accent);
+  background: var(--accent-bg);
+  }
+  .result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  }
+  .value {
+  font-size: 1.05rem;
+  font-weight: 500;
+  }
+  .citation {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  }
+  .hidden {
+  display: none;
+  }
+  .err {
+  color: #b42318;
+  font-weight: 500;
+  }
+  .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 8px;
+  }
+  details {
+  font-size: 0.85rem;
+  color: var(--muted);
+  }
+  details pre {
+  background: #1e1e1e;
+  color: #e6e6e6;
+  padding: 10px;
+  border-radius: 8px;
+  overflow: auto;
+  max-height: 120px;
+  font-size: 0.75rem;
+  }
+  @media (max-width: 700px) {
+  .controls, .expected-grid, .result-grid {
+  grid-template-columns: 1fr;
+  }
+  button {
+  width: 100%;
+  }
+  }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Secure Knowledge Assistant</h1>
+    <p class="sub">Quick demo for screenshots · <a href="/docs">Open Swagger API</a></p>
+
+    <div class="controls">
+      <div>
+        <label for="key">API key</label>
+        <select id="key">
+          <option value="hr_key">hr_key</option>
+          <option value="finance_key">finance_key</option>
+          <option value="general_key">general_key</option>
+        </select>
+      </div>
+      <div>
+        <label for="preset">Sample question (answer key)</label>
+        <select id="preset"></select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button type="button" id="ask">Ask</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <label for="question">Question</label>
+      <textarea id="question" rows="2"></textarea>
+    </div>
+
+    <div id="expectedPanel" class="panel expected hidden">
+      <h2>Expected (answer key)</h2>
+      <div class="expected-grid">
+        <div>
+          <label>Expected answer</label>
+          <div id="expectedAnswer" class="value"></div>
+        </div>
+        <div>
+          <label>Expected citation</label>
+          <div id="expectedCitation" class="citation"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultPanel" class="panel result hidden">
+      <h2>Your result</h2>
+      <div class="result-grid">
+        <div>
+          <label>Answer</label>
+          <div id="answer" class="value"></div>
+        </div>
+        <div>
+          <label>Citation</label>
+          <div id="citation" class="citation"></div>
+        </div>
+      </div>
+      <div id="meta" class="meta"></div>
+    </div>
+
+    <p id="error" class="err hidden"></p>
+
+    <details>
+      <summary>Raw JSON response</summary>
+      <pre id="raw">—</pre>
+    </details>
+  </div>
+
+  <script>
+    const PRESETS = [
+      { id: "custom", question: "", key: "hr_key", expectedAnswer: "", expectedCitation: "", label: "Custom question" },
+      { id: "q1", key: "hr_key",
+        question: "How many days of annual leave do employees get?",
+        expectedAnswer: "24 days (not 20 — old version)",
+        expectedCitation: "Leave Policy v2, Annual Leave",
+        label: "Q1 — Annual leave (HR)" },
+      { id: "q6", key: "finance_key",
+        question: "What is the daily meal allowance for international travel?",
+        expectedAnswer: "60 USD",
+        expectedCitation: "Expense Policy, Meal Allowance",
+        label: "Q6 — Meal allowance (Finance)" },
+      { id: "q23", key: "general_key",
+        question: "What data classification applies to compensation data?",
+        expectedAnswer: "Restricted",
+        expectedCitation: "11.5",
+        label: "Q23 — Compensation classification (General)" },
+      { id: "q30", key: "general_key",
+        question: "What severance applies in a restructuring?",
+        expectedAnswer: "2 weeks of base salary per full year of service",
+        expectedCitation: "18.8",
+        label: "Q30 — Severance (General)" },
+      { id: "q19", key: "general_key",
+        question: "What is the retirement match?",
+        expectedAnswer: "100% match up to 5% of base salary; vests immediately",
+        expectedCitation: "8.3",
+        label: "Q19 — Retirement match (General)" },
+      { id: "q15", key: "general_key",
+        question: "How many days a year can I work from another country, and how early must I ask?",
+        expectedAnswer: "20 working days per year; 30 days in advance; People team approval",
+        expectedCitation: "5. Remote and Hybrid Working, 5.3",
+        label: "Q15 — Work abroad (General)" },
+      { id: "q11", key: "general_key",
+        question: "What are the office hours?",
+        expectedAnswer: "9:30 to 18:00, Monday to Friday",
+        expectedCitation: "Office Hours and Holiday List, Office Hours",
+        label: "Q11 — Office hours (General)" },
+      { id: "q40", key: "finance_key",
+        question: "What is the salary range for Band C?",
+        expectedAnswer: "I don't know",
+        expectedCitation: "— (HR-only; must not leak)",
+        label: "Q40 — Refusal (Finance)" },
+    ];
+
+    const presetEl = document.getElementById("preset");
+    PRESETS.forEach((p) => {
+      const o = document.createElement("option");
+      o.value = p.id;
+      o.textContent = p.label;
+      presetEl.appendChild(o);
+    });
+
+    function currentPreset() {
+      return PRESETS.find((p) => p.id === presetEl.value) || PRESETS[0];
+    }
+
+    function applyPreset() {
+      const p = currentPreset();
+      document.getElementById("key").value = p.key;
+      document.getElementById("question").value = p.question;
+      const ep = document.getElementById("expectedPanel");
+      if (p.expectedAnswer) {
+        ep.classList.remove("hidden");
+        document.getElementById("expectedAnswer").textContent = p.expectedAnswer;
+        document.getElementById("expectedCitation").textContent = p.expectedCitation;
+      } else {
+        ep.classList.add("hidden");
+      }
+    }
+
+    presetEl.addEventListener("change", applyPreset);
+    applyPreset();
+
+    function formatCitation(citations) {
+      if (!citations || !citations.length) return "—";
+      const c = citations[0];
+      if (c.label) return c.label;
+      return `${c.title}, ${c.section}`;
+    }
+
+    document.getElementById("ask").addEventListener("click", async () => {
+      const btn = document.getElementById("ask");
+      const err = document.getElementById("error");
+      const resultPanel = document.getElementById("resultPanel");
+      err.classList.add("hidden");
+      resultPanel.classList.add("hidden");
+      btn.disabled = true;
+      const question = document.getElementById("question").value.trim();
+      const key = document.getElementById("key").value;
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-API-Key": key },
+          body: JSON.stringify({ question }),
+        });
+        const data = await res.json().catch(() => ({}));
+        document.getElementById("raw").textContent = JSON.stringify(data, null, 2);
+        if (!res.ok) {
+          err.textContent = res.status === 401 ? "Unauthorized — check API key." : (data.detail || res.statusText);
+          err.classList.remove("hidden");
+          return;
+        }
+        document.getElementById("answer").textContent = data.answer || "—";
+        document.getElementById("citation").textContent = formatCitation(data.citations);
+        const extra = (data.citations || [])
+          .map((c) => [c.doc_id, c.section_id].filter(Boolean).join("/"))
+          .filter(Boolean);
+        document.getElementById("meta").textContent = extra.length
+          ? `IDs: ${extra.join(" · ")}`
+          : "";
+        resultPanel.classList.remove("hidden");
+      } catch (e) {
+        err.textContent = "Request failed. Is ska-api running?";
+        err.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

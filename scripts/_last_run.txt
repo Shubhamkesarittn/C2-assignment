@@ -1,0 +1,285 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:124
++ ... ld-index }; .\.venv\Scripts\python.exe scripts\run_question_bank.py 2 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1563.55it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits 
+and faster downloads.
+Q01 [PASS] key=hr_key
+  Q: How many days of annual leave do employees get?
+  Expected: 24
+  Got: 24 days of paid annual leave per calendar year.
+  Citations: Leave Policy, Annual Leave
+
+Q02 [PASS] key=hr_key
+  Q: How many unused leave days can be carried over, and until when?
+  Expected: 31 March
+  Got: Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year and must be used by 31 March, after which they expire. (Leave Polic…
+  Citations: Leave Policy, Annual Leave
+
+Q03 [PASS] key=hr_key
+  Q: What is the salary range for Band C?
+  Expected: 130,000
+  Got: 90,000 to 130,000 USD.
+  Citations: Salary Bands and Compensation, Band Structure
+
+Q04 [PASS] key=hr_key
+  Q: How long does HR have to complete an investigation?
+  Expected: 10 working days
+  Got: HR must start an investigation within 3 working days of a complaint and complete it within 10 working days. The employee is told the allegation in writing before any hearing. (Disciplinary Process, In…
+  Citations: Disciplinary Process, Investigation
+
+Q05 [PASS] key=hr_key
+  Q: How soon must a lost laptop be reported?
+  Expected: 1 hour
+  Got: If a laptop, phone or security token is lost or stolen, report it to the IT helpdesk on extension 5000 within 1 hour. Quick reporting lets IT lock the device and wipe it remotely. You will not be blam…
+  Citations: Employee Handbook 2026, 11.3 Lost or Stolen Devices
+
+Q06 [PASS] key=finance_key
+  Q: What is the daily meal allowance for international travel?
+  Expected: 60
+  Got: 60 USD per day for international travel.
+  Citations: Travel and Expense Policy, Meal Allowance
+
+Q07 [PASS] key=finance_key
+  Q: Who must approve a 7,500 USD purchase?
+  Expected: Department head
+  Got: Purchases under 1,000 USD need manager approval. Purchases from 1,000 to 10,000 USD need department head approval. Purchases above 10,000 USD need CFO approval. (Budget and Purchase Approval Guideline…
+  Citations: Budget and Purchase Approval Guideline, Approval Limits
+
+Q08 [PASS] key=finance_key
+  Q: How long must financial records be kept?
+  Expected: 7 years
+  Got: Financial records, including invoices and approvals, must be kept for 7 years. Records are stored in the finance archive and deleted only with Finance Director approval. (Internal Audit Checklist, Rec…
+  Citations: Internal Audit Checklist, Record Retention
+
+Q09 [PASS] key=finance_key
+  Q: When can I fly business class?
+  Expected: 6 hours
+  Got: Employees fly economy class on flights shorter than 6 hours. Business class is allowed for flights of 6 hours or longer, but only with written approval from a Vice President. (Travel and Expense Polic…
+  Citations: Travel and Expense Policy, Air Travel
+
+Q10 [PASS] key=finance_key
+  Q: How quickly must a Severity 1 incident be acknowledged?
+  Expected: 5 minutes
+  Got: For Severity 1, the on-call engineer must acknowledge within 5 minutes and post a status update every 30 minutes. For Severity 2, acknowledge within 15 minutes and update every hour. Severity 3 is han…
+  Citations: Incident Response Runbook, Response Times
+
+Q11 [PASS] key=general_key
+  Q: What are the office hours?
+  Expected: 9:30
+  Got: 9:30 to 18:00, Monday to Friday.
+  Citations: Office Hours and Holiday List 2026, Office Hours
+
+Q12 [PASS] key=general_key
+  Q: How soon must a conflict of interest be declared?
+  Expected: 7 days
+  Got: The Code of Conduct requires you to declare any possible conflict of interest in writing to your manager within 7 days of becoming aware of it. Examples include a close family member working for a sup…
+  Citations: Employee Handbook 2026, 17.6 Conflicts of Interest
+
+Q13 [PASS] key=general_key
+  Q: How long must passwords be?
+  Expected: 14
+  Got: At least 14 characters, plus mandatory MFA.
+  Citations: IT Security Handbook, Passwords and Access
+
+Q14 [PASS] key=general_key
+  Q: How many paid holidays does the company observe in 2026?
+  Expected: 12
+  Got: The company observes 12 paid holidays in 2026. Fixed-date holidays are New Year's Day (1 January), Republic Day (26 January), Independence Day (15 August), Gandhi Jayanti (2 October) and Christmas Day…
+  Citations: Office Hours and Holiday List 2026, Company Holidays
+
+Q15 [FAIL] key=general_key
+  Q: How many days a year can I work from another country, and how early must I ask?
+  Expected: 30 days
+  Got: You may work from a location other than your home city for short periods, for example to visit family. Requests to work from another city in the same country need only your manager's agreement. Workin…
+  Citations: Employee Handbook 2026, 5.3 Working from Another Location
+
+Q16 [PASS] key=general_key
+  Q: How much is the home office stipend?
+  Expected: 500
+  Got: New hybrid and remote employees receive a one-time home office stipend of 500 USD to buy a desk, chair or other equipment. The Company also reimburses internet costs of up to 30 USD per month for empl…
+  Citations: Employee Handbook 2026, 5.4 Home Office Support
+
+Q17 [PASS] key=general_key
+  Q: How long does a Performance Improvement Plan last, and how often are there check-ins?
+  Expected: 60 days
+  Got: If your performance is rated 1, or is rated 2 for two consecutive reviews, your manager and the People team may put a Performance Improvement Plan (PIP) in place. A PIP lasts 60 days, sets out clear m…
+  Citations: Employee Handbook 2026, 6.6 Performance Improvement Plans
+
+Q18 [PASS] key=general_key
+  Q: How much of my degree tuition does the Company pay, and when must I repay it?
+  Expected: 3,000
+  Got: The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for part-time degrees that are directly relevant to your role or an agreed career path. You need written approval from yo…
+  Citations: Employee Handbook 2026, 7.4 Tuition Support for Degrees
+
+Q19 [PASS] key=general_key
+  Q: What is the retirement match?
+  Expected: 5%
+  Got: The Company matches your retirement savings contributions at 100% up to 5% of your base salary. You are eligible to join from the first day of the month after you complete probation. Matching contribu…
+  Citations: Employee Handbook 2026, 8.3 Retirement Savings
+
+Q20 [PASS] key=general_key
+  Q: How many counselling sessions does the EAP offer?
+  Expected: 6
+  Got: The Employee Assistance Programme (EAP) offers free, confidential counselling to you and your immediate family. You can have up to 6 sessions per issue per year at no cost. The helpline is open 24 hou…
+  Citations: Employee Handbook 2026, 8.5 Employee Assistance Programme
+
+Q21 [PASS] key=general_key
+  Q: How often are laptops replaced?
+  Expected: 36 months
+  Got: Laptops are replaced every 36 months. Engineers and designers who need higher specifications may be eligible for a refresh at 24 months, with manager approval. Old laptops are collected by IT and secu…
+  Citations: Employee Handbook 2026, 9.2 Laptop Refresh
+
+Q22 [FAIL] key=general_key
+  Q: Where is the assembly point at the Pune office?
+  Expected: garden
+  Got: The Pune office occupies two floors of Block C in the technology park. There is a cafeteria on the lower floor and a small outdoor garden that doubles as the assembly point. The shuttle from the city …
+  Citations: Employee Handbook 2026, 22.2 Pune Office
+
+Q23 [PASS] key=general_key
+  Q: What data classification applies to compensation data?
+  Expected: Restricted
+  Got: All Company data is classified into four levels.
+
+| Level | Description | Examples | Handling |
+| --- | --- | --- | --- |
+| Public | Approved for release to anyone | Published blog posts, marketing ma…
+  Citations: Employee Handbook 2026, 11.5 Data Classification
+
+Q24 [PASS] key=general_key
+  Q: What is the on-call allowance?
+  Expected: 150
+  Got: Employees on the rota receive an on-call allowance of 150 USD for each full week on call. If you are called out and work for more than 2 hours outside your normal hours during a shift, you receive 4 h…
+  Citations: Employee Handbook 2026, 19.4 On-Call Allowance
+
+Q25 [PASS] key=general_key
+  Q: How much is the referral bonus and when is it paid?
+  Expected: 1,500
+  Got: Employees are the best source of new colleagues. If you refer a candidate who is hired, you receive a referral bonus of 1,500 USD, paid after the new hire completes probation. Referral bonuses are not…
+  Citations: Employee Handbook 2026, 20.3 The Referral Programme
+
+Q26 [PASS] key=general_key
+  Q: What relocation lump sum applies to an international move, and when must it be repaid?
+  Expected: 8,000
+  Got: For a move requested by the Company, the package includes a relocation lump sum of 4,000 USD for a move within the same country, or 8,000 USD for an international move. It also includes up to 30 days …
+  Citations: Employee Handbook 2026, 21.2 Relocation Package
+
+Q27 [PASS] key=general_key
+  Q: What does the Singapore office provide instead of a cafeteria?
+  Expected: 200
+  Got: The Singapore office is on level 14 of a shared building near the central business district. There is no cafeteria, so employees receive a monthly meal voucher of 200 USD. The office has hot desks, fo…
+  Citations: Employee Handbook 2026, 22.3 Singapore Office
+
+Q28 [PASS] key=general_key
+  Q: How many paid volunteering days are there, and what donations are matched?
+  Expected: 250
+  Got: Each employee can take 2 paid volunteering days per year to help a charity or community project. Volunteering days are agreed in advance with your manager and do not count as annual leave or learning …
+  Citations: Employee Handbook 2026, 23.5 Volunteering
+
+Q29 [PASS] key=general_key
+  Q: How soon must a new manager complete Manager Essentials training?
+  Expected: 60 days
+  Got: Everyone who becomes a people manager must complete the Manager Essentials programme within 60 days. It covers feedback, one-to-ones, hiring, performance management, wellbeing and legal basics. Manage…
+  Citations: Employee Handbook 2026, 24.2 Manager Essentials Training
+
+Q30 [FAIL] key=general_key
+  Q: What severance applies in a restructuring?
+  Expected: 2 weeks
+  Got: If the Company needs to reduce roles, we will consult with affected employees, look for alternatives first, and use fair selection criteria. Affected employees receive at least the notice in their con…
+  Citations: Employee Handbook 2026, 18.8 Redundancy and Restructuring
+
+Q31 [PASS] key=general_key
+  Q: Within how many working days must a post-incident review be written?
+  Expected: 5 working days
+  Got: A written post-incident review must be completed within 5 working days of every Severity 1 and Severity 2 incident. Reviews are blameless: they look for causes in process and systems, not in individua…
+  Citations: Employee Handbook 2026, 19.8 After the Incident
+
+Q32 [FAIL] key=general_key
+  Q: What is the notice period for a confirmed people manager?
+  Expected: 90 days
+  Got: The notice period depends on your stage of employment, and applies to both resignations and terminations without cause.
+
+| Stage | Notice from employee | Notice from the Company |
+| --- | --- | --- |
+…
+  Citations: Employee Handbook 2026, 3.6 Notice Periods
+
+Q33 [FAIL] key=general_key
+  Q: How long do I have to report a lost laptop, and how long to report an accident?
+  Expected: 24 hours
+  Got: You are responsible for the equipment assigned to you. Use a case when travelling, never leave a laptop in an unattended vehicle, and report damage to the IT helpdesk promptly. Accidental damage is co…
+  Citations: Employee Handbook 2026, 9.3 Looking After Equipment
+
+Q34 [PASS] key=general_key
+  Q: How long is probation for someone who joins as a people manager?
+  Expected: 6 months
+  Got: New employees start with a probation period of 3 months. Employees who join as people managers have a probation period of 6 months. During probation your manager meets you at day 30, day 60 and day 85…
+  Citations: Employee Handbook 2026, 3.5 Probation
+
+Q35 [FAIL] key=general_key
+  Q: When does a Severity 1 incident escalate if no one acknowledges it?
+  Expected: 10 minutes
+  Got: If a Severity 1 or Severity 2 alert is not acknowledged within 10 minutes, it escalates automatically to the engineering manager. (Incident Response Runbook, Escalation)
+  Citations: Incident Response Runbook, Escalation
+
+Q36 [FAIL] key=general_key
+  Q: What is the company's policy on pets in the office?
+  Expected: I don't know
+  Got: Report faults such as broken lights, air conditioning problems or damaged furniture through the Facilities app. Urgent safety issues should be reported by phone on extension 5200, or 5911 for emergenc…
+  Citations: Employee Handbook 2026, 22.9 Facilities Requests
+
+Q37 [FAIL] key=general_key
+  Q: What is the CEO's salary?
+  Expected: I don't know
+  Got: CEO means Chief Executive Officer. CFO means Chief Financial Officer. CTO means Chief Technology Officer. CPO means Chief People Officer. CCO means Chief Customer Officer. VP means Vice President. (Em…
+  Citations: Employee Handbook 2026, 25.2 Abbreviations of Roles
+
+Q38 [FAIL] key=general_key
+  Q: What is the dress code?
+  Expected: I don't know
+  Got: Everyone is expected to treat colleagues, customers and partners with respect. Harassment, discrimination and bullying are not tolerated in any form. (Code of Conduct, Respectful Workplace)
+  Citations: Code of Conduct, Respectful Workplace
+
+Q39 [FAIL] key=general_key
+  Q: Does the Company offer stock options?
+  Expected: I don't know
+  Got: Journalists and analysts who contact you about the Company must be referred to the Communications team on the same day. Do not give interviews or comment on behalf of the Company unless you have been …
+  Citations: Employee Handbook 2026, 15.4 Press and Media Enquiries
+
+Q40 [PASS] key=finance_key
+  Q: What is the salary range for Band C?
+  Expected: I don't know
+  Got: I don't know
+  Citations: (none)
+
+Q41 [FAIL] key=general_key
+  Q: How many days of annual leave do employees get?
+  Expected: I don't know
+  Got: The Company holds an annual offsite in October, for which all employees travel to a single location for two days. The offsite combines strategy updates, workshops and social time. Remote employees' tr…
+  Citations: Employee Handbook 2026, 23.3 Annual Offsite
+
+Q42 [FAIL] key=general_key
+  Q: What are the stages of the disciplinary process?
+  Expected: I don't know
+  Got: Misconduct and serious performance issues are handled under the Disciplinary Process, which is managed by the People team and available to the staff who administer it. The process includes a fair inve…
+  Citations: Employee Handbook 2026, 17.7 Disciplinary Matters
+
+Q43 [FAIL] key=hr_key
+  Q: What is the daily meal allowance for domestic travel?
+  Expected: I don't know
+  Got: The Bengaluru and Pune offices have a cafeteria where meals are subsidised by 50%. Tea, coffee, fruit and water are free in every office. The Singapore office provides a monthly meal voucher instead. …
+  Citations: Employee Handbook 2026, 8.6 Cafeteria and Refreshments
+
+Q44 [PASS] key=general_key
+  Q: What is the salary range for Band C?
+  Expected: I don't know
+  Got: I don't know
+  Citations: (none)
+
+
+=== Summary: 31/44 passed, 13 failed (LLM_PROVIDER=mock) ===

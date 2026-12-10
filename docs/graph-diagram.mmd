@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> retrieve
+  retrieve --> generate: relevant
+  retrieve --> rewrite: weak first pass
+  retrieve --> refuse: weak after rewrite
+  rewrite --> retrieve
+  generate --> [*]
+  refuse --> [*]
